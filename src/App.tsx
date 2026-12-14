@@ -3,7 +3,6 @@ import { AnimatePresence } from "framer-motion";
 import { AnimatedBackground } from "./components/AnimatedBackground";
 import { PageTransition } from "./components/PageTransition";
 import { Header } from "./components/Header";
-import { ThemeToggle } from "./components/ThemeToggle";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import Index from "./pages/Index";
 import CaseStudies from "./pages/CaseStudies";
@@ -36,7 +35,6 @@ function AnimatedRoutes() {
 const App = () => (
   <ErrorBoundary>
     <AnimatedBackground />
-    <ThemeToggle />
     <BrowserRouter>
       <Header />
       <AnimatedRoutes />

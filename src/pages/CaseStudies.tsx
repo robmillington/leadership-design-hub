@@ -13,8 +13,8 @@ export default function CaseStudies() {
         </h1>
         <p className="text-xl text-muted-foreground max-w-2xl mb-16">
           Selected work demonstrating strategic design leadership, systems thinking,
-          and impact at scale. These aren't portfolio pieces—they're stories about
-          decisions, trade-offs, and learning.
+          and impact at scale. These are stories about the decisions, trade-offs,
+          and learning behind the work.
         </p>
 
         <div className="space-y-16">

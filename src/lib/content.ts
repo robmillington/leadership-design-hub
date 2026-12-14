@@ -10,6 +10,7 @@ export interface ContentMeta {
   date?: string;
   tags?: string[];
   featured?: boolean;
+  listed?: boolean;
   role?: string;
   period?: string;
   protected?: boolean;
@@ -46,6 +47,10 @@ function parseRaw(type: ContentType, raw: string, slug: string): ContentItem {
       featured:
         data.featured === true ||
         (typeof data.featured === "string" && data.featured.toLowerCase() === "true"),
+      listed: !(
+        data.listed === false ||
+        (typeof data.listed === "string" && data.listed.toLowerCase() === "false")
+      ),
       role: data.role as string | undefined,
       period: data.period as string | undefined,
       externalUrl: data.externalUrl as string | undefined,
@@ -111,14 +116,16 @@ function getFallbackWriting(): ContentItem[] {
 title: Why design systems fail when teams grow
 summary: Building a component library is the easy part. The real challenge is the organisational design, ownership models, and social contracts required to keep it alive as a team scales.
 tags: [design-systems, scale]
-featured: true
+featured: false
+listed: false
 ---
 Design systems fail due to unclear ownership, not visual inconsistency.`, "why-design-systems-fail"),
     parseRaw("writing", `---
 title: Design leadership is mostly about removing uncertainty
 summary: In high-growth environments, leadership isn't about having all the answers. It's about building the frameworks and confidence the team needs to navigate ambiguity and make high-stakes decisions.
 tags: [design-leadership, decision-making]
-featured: true
+featured: false
+listed: false
 ---
 Most organisations struggle not from lack of ideas, but from lack of confidence.`, "design-leadership-removing-uncertainty"),
   ]);

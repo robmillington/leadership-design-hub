@@ -43,7 +43,7 @@ export default function About() {
               I've spent the last few years operating close to product leadership, contributing to roadmap direction, experimentation strategy and organisational design. My role often sits between design, product and engineering, helping align vision with delivery.
             </p>
             <p>
-              I still care about craft. But my primary leverage now is building strong teams, clear systems and focused product strategy.
+              I still care about craft, and I still design. I hire great designers, give them room, and stay close to the work that matters most. Strong teams, clear systems and a focused product strategy are how that scales.
             </p>
           </div>
         </section>

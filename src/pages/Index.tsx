@@ -12,7 +12,16 @@ function getFeaturedOrRecent<T>(items: T[], featured: (i: T) => boolean, take: n
 const allCaseStudies = getAll("case-studies");
 const allWriting = getAll("writing");
 const featuredCaseStudies = getFeaturedOrRecent(allCaseStudies, (i) => !!i.meta.featured, 5);
-const featuredWriting = getFeaturedOrRecent(allWriting, (i) => !!i.meta.featured, 2);
+const listedWriting = allWriting.filter((item) => item.meta.listed !== false);
+const featuredWriting = getFeaturedOrRecent(listedWriting, (i) => !!i.meta.featured, 2);
+
+function moveSlugFirst<T extends { slug: string }>(items: T[], slug: string): T[] {
+  const index = items.findIndex((item) => item.slug === slug);
+  if (index <= 0) return items;
+  return [items[index], ...items.slice(0, index), ...items.slice(index + 1)];
+}
+
+const selectedWork = moveSlugFirst(featuredCaseStudies, "nhs-app");
 
 export default function Index() {
   return (
@@ -21,8 +30,8 @@ export default function Index() {
       <section className="container-narrow py-20 md:py-32">
 
         <p className="text-xl md:text-2xl text-muted-foreground leading-relaxed max-w-2xl">
-          I lead teams that build products at scale. Twenty years of experience
-          spanning hands-on crafting, design systems, research operations, and
+          Product design leader who still designs every day. Twenty years of experience
+          spanning <span className="whitespace-nowrap">hands-on</span> crafting, design systems, research operations, and
           organisational design.
         </p>
       </section>
@@ -38,9 +47,9 @@ export default function Index() {
               design systems, research operations, and the craft culture of the team.
             </p>
             <p>
-              My focus is on building the conditions where good design happens—through
-              hiring, systems, rituals, and strategic direction—rather than doing the
-              design myself.
+              I hire great designers, give them room, and stay close to the work that
+              matters most. Systems, rituals, and strategic direction are how that
+              scales, and I still design.
             </p>
           </div>
         </div>
@@ -59,7 +68,7 @@ export default function Index() {
             </Link>
           </div>
           <div className="space-y-12">
-            {featuredCaseStudies.slice(0, 5).map((item) => (
+            {selectedWork.slice(0, 5).map((item) => (
               <ContentCard
                 key={item.slug}
                 item={item}

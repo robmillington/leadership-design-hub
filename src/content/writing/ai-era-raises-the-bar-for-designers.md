@@ -4,6 +4,7 @@ slug: "ai-era-raises-the-bar-for-designers"
 summary: "Why AI is increasing demand for experienced designers, not reducing it, and why judgement, taste and product thinking matter more than ever."
 date: "2026-02-20"
 tags: ["Design", "AI", "Product Design", "Leadership"]
+featured: true
 ---
 
 I recently read [Figma’s latest research](https://www.figma.com/blog/why-demand-for-designers-is-on-the-rise/) on design hiring and one stat stuck with me: 82% of organisations say their need for designers has either stayed the same or increased.
