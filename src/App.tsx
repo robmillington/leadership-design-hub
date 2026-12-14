@@ -17,17 +17,19 @@ function AnimatedRoutes() {
   const location = useLocation();
 
   return (
-    <AnimatePresence mode="wait">
-      <Routes location={location} key={location.pathname}>
-        <Route path="/" element={<PageTransition><Index /></PageTransition>} />
-        <Route path="/case-studies" element={<PageTransition><CaseStudies /></PageTransition>} />
-        <Route path="/case-studies/:slug" element={<PageTransition><CaseStudyDetail /></PageTransition>} />
-        <Route path="/writing" element={<PageTransition><Writing /></PageTransition>} />
-        <Route path="/writing/:slug" element={<PageTransition><WritingDetail /></PageTransition>} />
-        <Route path="/leadership" element={<PageTransition><Leadership /></PageTransition>} />
-        <Route path="/about" element={<PageTransition><About /></PageTransition>} />
-        <Route path="*" element={<PageTransition><NotFound /></PageTransition>} />
-      </Routes>
+    <AnimatePresence mode="wait" initial={false}>
+      <PageTransition key={location.pathname}>
+        <Routes location={location}>
+          <Route path="/" element={<Index />} />
+          <Route path="/case-studies" element={<CaseStudies />} />
+          <Route path="/case-studies/:slug" element={<CaseStudyDetail />} />
+          <Route path="/writing" element={<Writing />} />
+          <Route path="/writing/:slug" element={<WritingDetail />} />
+          <Route path="/leadership" element={<Leadership />} />
+          <Route path="/about" element={<About />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </PageTransition>
     </AnimatePresence>
   );
 }
@@ -43,5 +45,3 @@ const App = () => (
 );
 
 export default App;
-
-

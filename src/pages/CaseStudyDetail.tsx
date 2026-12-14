@@ -12,7 +12,14 @@ export default function CaseStudyDetail() {
 
   const [password, setPassword] = useState("");
   const [error, setError] = useState(false);
-  const [isUnlocked, setIsUnlocked] = useState(false);
+  const [isUnlocked, setIsUnlocked] = useState(() => {
+    if (!caseStudy?.meta.protected) return true;
+    try {
+      return sessionStorage.getItem(`case_study_unlocked_${slug}`) === "true";
+    } catch {
+      return false;
+    }
+  });
 
   useEffect(() => {
     if (caseStudy?.meta.protected) {
@@ -59,6 +66,7 @@ export default function CaseStudyDetail() {
         {!isUnlocked ? (
           <motion.div
             key="password-screen"
+            data-no-reveal
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.98 }}
@@ -74,12 +82,17 @@ export default function CaseStudyDetail() {
 
               <h2 className="text-center text-2xl mb-2">Protected case study</h2>
               <p className="text-center text-muted-foreground mb-8 text-sm">
-                This project contains commercially sensitive work. Please enter the password to continue.
+                This project contains commercially sensitive work. Please enter the password to
+                continue.
               </p>
 
               <form onSubmit={handleUnlock} className="space-y-4">
                 <div className="space-y-2">
-                  <label htmlFor="password" title="Password" className="text-sm font-medium sr-only">
+                  <label
+                    htmlFor="password"
+                    title="Password"
+                    className="text-sm font-medium sr-only"
+                  >
                     Password
                   </label>
                   <input
@@ -109,7 +122,10 @@ export default function CaseStudyDetail() {
               </form>
 
               <div className="mt-8 pt-8 border-t border-border flex justify-center">
-                <Link to="/case-studies" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                <Link
+                  to="/case-studies"
+                  className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                >
                   ← Back to case studies
                 </Link>
               </div>
@@ -151,9 +167,7 @@ export default function CaseStudyDetail() {
                 )}
                 {!caseStudy.meta.period && caseStudy.meta.date && (
                   <>
-                    <time dateTime={caseStudy.meta.date}>
-                      {formatDate(caseStudy.meta.date)}
-                    </time>
+                    <time dateTime={caseStudy.meta.date}>{formatDate(caseStudy.meta.date)}</time>
                     <span>·</span>
                   </>
                 )}

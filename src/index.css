@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap");
 
 @tailwind base;
 @tailwind components;
@@ -49,8 +49,8 @@
     --accent-green-foreground: 150 40% 22%;
 
     /* Typography */
-    --font-serif: 'Noto Serif', Georgia, serif;
-    --font-sans: 'Inter', system-ui, sans-serif;
+    --font-serif: "Noto Serif", Georgia, serif;
+    --font-sans: "Inter", system-ui, sans-serif;
   }
 
   .dark {
@@ -118,6 +118,11 @@
     font-feature-settings: "cv11", "ss01";
   }
 
+  /* Keeps the fixed ambient layer above the body background and behind the page. */
+  #root {
+    isolation: isolate;
+  }
+
   /* Serif headings */
   h1,
   h2,
@@ -170,14 +175,14 @@
     @apply w-full;
   }
 
-  .prose>p,
-  .prose>ul,
-  .prose>ol,
-  .prose>h1,
-  .prose>h2,
-  .prose>h3,
-  .prose>h4,
-  .prose>blockquote {
+  .prose > p,
+  .prose > ul,
+  .prose > ol,
+  .prose > h1,
+  .prose > h2,
+  .prose > h3,
+  .prose > h4,
+  .prose > blockquote {
     @apply max-w-prose;
   }
 
@@ -252,7 +257,6 @@
   }
 }
 
-
 @layer utilities {
   .container-narrow {
     @apply max-w-3xl mx-auto px-6;
@@ -305,50 +309,122 @@
   animation: collapse-up 240ms ease-in-out;
 }
 
-/* Ambient background animations */
-@keyframes hue-cycle {
-  0% {
-    filter: hue-rotate(0deg);
+/* Fixed ambient field. The canvas is pointer-events none; the sim listens on window. */
+.ambient-field {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ambient-wash {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 42% 32% at 10% 18%, hsl(215 42% 55% / 0.1), transparent 70%),
+    radial-gradient(ellipse 36% 40% at 90% 80%, hsl(28 22% 60% / 0.08), transparent 72%),
+    radial-gradient(ellipse 30% 26% at 74% 10%, hsl(200 24% 68% / 0.07), transparent 70%);
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    #000 0%,
+    rgb(0 0 0 / 0.3) 22%,
+    rgb(0 0 0 / 0.3) 78%,
+    #000 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    #000 0%,
+    rgb(0 0 0 / 0.3) 22%,
+    rgb(0 0 0 / 0.3) 78%,
+    #000 100%
+  );
+}
+
+.dark .ambient-wash {
+  background:
+    radial-gradient(ellipse 42% 32% at 10% 18%, hsl(215 45% 72% / 0.16), transparent 70%),
+    radial-gradient(ellipse 36% 40% at 90% 80%, hsl(28 18% 66% / 0.1), transparent 72%),
+    radial-gradient(ellipse 30% 26% at 74% 10%, hsl(195 28% 64% / 0.12), transparent 70%);
+}
+
+.ambient-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+.ambient-canvas[data-ready="true"] {
+  opacity: 1;
+}
+
+/* Page text: headings rise and come into focus, then body copy follows. */
+@keyframes text-reveal-heading {
+  from {
+    transform: translate3d(0, var(--reveal-distance), 0);
+    filter: blur(var(--reveal-blur));
   }
 
-  100% {
-    filter: hue-rotate(360deg);
+  to {
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
   }
 }
 
-@keyframes gradient-move {
-  0% {
-    transform: translate(0%, 0%) rotate(0deg);
+@keyframes text-reveal-body {
+  from {
+    opacity: 0.32;
+    transform: translate3d(0, calc(var(--reveal-distance) * 0.6), 0);
+    filter: blur(calc(var(--reveal-blur) * 0.55));
   }
 
-  33% {
-    transform: translate(10%, -10%) rotate(120deg);
-  }
-
-  66% {
-    transform: translate(-10%, 10%) rotate(240deg);
-  }
-
-  100% {
-    transform: translate(0%, 0%) rotate(360deg);
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
   }
 }
 
-.animate-hue-cycle {
-  animation: hue-cycle 90s linear infinite;
+.text-reveal {
+  animation-duration: var(--reveal-duration, 0.68s);
+  animation-delay: var(--reveal-delay, 0s);
+  animation-fill-mode: backwards;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.animate-gradient-move {
-  animation: gradient-move 60s ease-in-out infinite;
+.text-reveal-heading {
+  animation-name: text-reveal-heading;
+}
+
+.text-reveal-body {
+  animation-name: text-reveal-body;
+}
+
+@media (max-width: 767px) {
+  .text-reveal {
+    --reveal-blur: 1.5px;
+    --reveal-distance: 10px;
+  }
 }
 
 /* Respect prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
-
-  .animate-hue-cycle,
-  .animate-gradient-move,
   .animate-collapse-down,
-  .animate-collapse-up {
+  .animate-collapse-up,
+  .text-reveal {
     animation: none;
+  }
+
+  .text-reveal {
+    filter: none;
+    transform: none;
+    opacity: 1;
+  }
+
+  .ambient-canvas {
+    transition: none;
   }
 }
