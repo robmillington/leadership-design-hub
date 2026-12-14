@@ -3,7 +3,7 @@ import { ContentCard } from "@/components/ContentCard";
 import { getAll } from "@/lib/content";
 
 export default function Writing() {
-  const writingPosts = getAll("writing");
+  const writingPosts = getAll("writing").filter((item) => item.meta.listed !== false);
 
   return (
     <Layout>

@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useTheme } from "next-themes";
 import { Menu, X } from "lucide-react";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 const navItems = [
     { path: "/case-studies", label: "Case Studies", hoverClass: "hover:bg-white dark:hover:bg-zinc-800 hover:text-foreground transition-colors" },
@@ -44,30 +45,34 @@ export function Header() {
                         Rob Millington
                     </Link>
 
-                    <ul className="hidden md:flex items-center gap-4 text-sm">
-                        {navItems.map((item) => (
-                            <li key={item.path}>
-                                <Link
-                                    to={item.path}
-                                    className={`transition-colors no-underline px-3 py-1 rounded-full ${item.hoverClass} ${location.pathname === item.path
-                                        ? "text-foreground font-medium"
-                                        : "text-muted-foreground hover:text-foreground"
-                                        }`}
-                                >
-                                    {item.label}
-                                </Link>
-                            </li>
-                        ))}
-                    </ul>
+                    <div className="flex items-center gap-2 md:gap-3">
+                        <ul className="hidden md:flex items-center gap-4 text-sm">
+                            {navItems.map((item) => (
+                                <li key={item.path}>
+                                    <Link
+                                        to={item.path}
+                                        className={`transition-colors no-underline px-3 py-1 rounded-full ${item.hoverClass} ${location.pathname === item.path
+                                            ? "text-foreground font-medium"
+                                            : "text-muted-foreground hover:text-foreground"
+                                            }`}
+                                    >
+                                        {item.label}
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
 
-                    {/* Mobile hamburger button */}
-                    <button
-                        onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                        className="md:hidden p-2 -mr-2 text-foreground"
-                        aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-                    >
-                        {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-                    </button>
+                        <ThemeToggle />
+
+                        {/* Mobile hamburger button */}
+                        <button
+                            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                            className="md:hidden p-2 -mr-2 text-foreground"
+                            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+                        >
+                            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+                        </button>
+                    </div>
                 </div>
 
                 {/* Mobile navigation */}
@@ -87,12 +92,6 @@ export function Header() {
                                 </Link>
                             </li>
                         ))}
-                        <li className="pt-8 mt-8 border-t border-border/50">
-                            <p className="text-[10px] text-muted-foreground/50 uppercase tracking-[0.2em] leading-relaxed">
-                                Built with Lovable, <br />
-                                Antigravity and Netlify
-                            </p>
-                        </li>
                     </ul>
                 )}
             </nav>

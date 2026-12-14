@@ -18,8 +18,9 @@ export default function Leadership() {
           <div className="prose">
             <p>
               Design leadership, at its core, is about creating conditions where talented
-              people can do their best work. This means stepping back from hands-on design
-              and focusing on hiring, systems, rituals, and strategic direction.
+              people can do their best work. I hire great designers, give them room, and
+              stay close to the work that matters most. Systems, rituals, and strategic
+              direction are how that scales.
             </p>
             <p>
               I believe in high autonomy with high alignment. Teams should
@@ -40,9 +41,9 @@ export default function Leadership() {
           <h2 className="mb-6">Craft at Scale</h2>
           <div className="prose">
             <p>
-              The hardest transition in design leadership is accepting that you can't
-              personally ensure quality anymore. At 10+ designers, you're building systems
-              that produce quality rather than producing it yourself.
+              The hardest part of design leadership is staying close to the work without
+              becoming the bottleneck. At 10+ designers, you build systems that keep
+              quality high, and you still design the work that matters most.
             </p>
             <p>
               This means encoding craft into infrastructure: design systems
