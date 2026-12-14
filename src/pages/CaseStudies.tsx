@@ -12,9 +12,8 @@ export default function CaseStudies() {
           <span className="inline-block text-sm font-sans font-medium tracking-widest uppercase bg-white dark:bg-black/70 dark:backdrop-blur-xl text-black dark:text-white px-4 py-1.5 rounded-full shadow-sm">Case Studies</span>
         </h1>
         <p className="text-xl text-muted-foreground max-w-2xl mb-16">
-          Selected work demonstrating strategic design leadership, systems thinking,
-          and impact at scale. These are stories about the decisions, trade-offs,
-          and learning behind the work.
+          Selected work showing how I've shaped product direction, made critical design
+          decisions and raised the quality of what shipped.
         </p>
 
         <div className="space-y-16">

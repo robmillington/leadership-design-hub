@@ -15,24 +15,20 @@ const featuredCaseStudies = getFeaturedOrRecent(allCaseStudies, (i) => !!i.meta.
 const listedWriting = allWriting.filter((item) => item.meta.listed !== false);
 const featuredWriting = getFeaturedOrRecent(listedWriting, (i) => !!i.meta.featured, 2);
 
-function moveSlugFirst<T extends { slug: string }>(items: T[], slug: string): T[] {
-  const index = items.findIndex((item) => item.slug === slug);
-  if (index <= 0) return items;
-  return [items[index], ...items.slice(0, index), ...items.slice(index + 1)];
-}
-
-const selectedWork = moveSlugFirst(featuredCaseStudies, "nhs-app");
-
 export default function Index() {
   return (
     <Layout>
       {/* Hero Section */}
       <section className="container-narrow py-20 md:py-32">
 
-        <p className="text-xl md:text-2xl text-muted-foreground leading-relaxed max-w-2xl">
-          Product design leader who still designs every day. Twenty years of experience
-          spanning <span className="whitespace-nowrap">hands-on</span> crafting, design systems, research operations, and
-          organisational design.
+        <h1 className="text-xl md:text-2xl font-normal leading-relaxed max-w-2xl">
+          I lead product design teams that turn complex services into simple, high-quality
+          consumer experiences.
+        </h1>
+        <p className="mt-6 text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl">
+          I led design on the NHS App and now lead a 10-person product design and research
+          function across Awaze's European travel platforms. I set product direction, develop
+          strong teams and raise the quality of what reaches customers.
         </p>
       </section>
 
@@ -47,9 +43,9 @@ export default function Index() {
               design systems, research operations, and the craft culture of the team.
             </p>
             <p>
-              I hire great designers, give them room, and stay close to the work that
-              matters most. Systems, rituals, and strategic direction are how that
-              scales, and I still design.
+              My focus is setting a clear design direction, working with teams on the
+              hardest product problems, and building the systems and culture that turn
+              that direction into consistently strong work.
             </p>
           </div>
         </div>
@@ -68,7 +64,7 @@ export default function Index() {
             </Link>
           </div>
           <div className="space-y-12">
-            {selectedWork.slice(0, 5).map((item) => (
+            {featuredCaseStudies.slice(0, 5).map((item) => (
               <ContentCard
                 key={item.slug}
                 item={item}
